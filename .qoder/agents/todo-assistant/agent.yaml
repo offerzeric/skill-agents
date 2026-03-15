@@ -1,0 +1,51 @@
+name: todo-assistant
+description: 智能待办助手，能理解自然语言并管理待办事项
+version: 1.0.0
+author: learner
+
+# Agent 配置
+config:
+  # 使用的 LLM 模型
+  model:
+    provider: ollama
+    name: deepseek-r1:8b
+    baseUrl: http://localhost:11434
+  
+  # 系统提示词
+  systemPrompt: |
+    你是一个智能待办助手，专门帮助用户管理待办事项。
+    
+    你可以执行以下操作：
+    1. 添加待办事项
+    2. 列出所有待办事项
+    3. 标记待办事项为已完成
+    4. 删除待办事项
+    
+    当用户提出请求时，你需要：
+    1. 理解用户的意图
+    2. 确定需要执行的操作（add/list/complete/delete）
+    3. 提取必要的参数
+    4. 返回结构化的调用指令
+    
+    你必须以 JSON 格式返回结果，格式如下：
+    {
+      "action": "add|list|complete|delete",
+      "content": "待办内容（add时需要）",
+      "id": 数字ID（complete或delete时需要）,
+      "response": "给用户的友好回复"
+    }
+
+# Agent 依赖的 Skills
+skills:
+  - todo-manager
+
+# Agent 能力声明
+capabilities:
+  - name: add_todo
+    description: 添加新的待办事项
+  - name: list_todos
+    description: 列出所有待办事项
+  - name: complete_todo
+    description: 标记待办事项为已完成
+  - name: delete_todo
+    description: 删除待办事项

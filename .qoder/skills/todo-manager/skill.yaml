@@ -1,0 +1,36 @@
+name: todo-manager
+description: 管理待办事项，支持添加、列出、完成和删除待办
+version: 1.0.0
+author: learner
+
+# Skill 的输入参数定义
+parameters:
+  - name: action
+    type: string
+    required: true
+    description: 操作类型：add(添加), list(列出), complete(完成), delete(删除)
+    enum: [add, list, complete, delete]
+  
+  - name: content
+    type: string
+    required: false
+    description: 待办事项内容（add 操作必需）
+  
+  - name: id
+    type: number
+    required: false
+    description: 待办事项 ID（complete 和 delete 操作必需）
+
+# Skill 返回的数据结构
+returns:
+  type: object
+  properties:
+    success:
+      type: boolean
+      description: 操作是否成功
+    message:
+      type: string
+      description: 操作结果消息
+    data:
+      type: object
+      description: 返回的数据（如待办列表）
